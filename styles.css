@@ -1755,3 +1755,8 @@ button.ln-unit:active{background:#E7EEF6}
 .g3-inv em.due{background:#FCEBE8;color:#B23B2C}
 .g3-inv .ch{color:#C3D0DC;flex:0 0 auto}
 .g3-none{font-size:12px;color:#93A6B7;padding:8px 2px}
+
+.g3-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(15,53,87,.07);padding:11px 13px;margin-top:10px;text-decoration:none;color:inherit}
+.g3-row i{width:30px;height:30px;border-radius:10px;background:#EDF4FB;color:#12395C;display:grid;place-items:center;flex:0 0 auto}
+.g3-row b{flex:1;font-size:13px;font-weight:800;color:#0F3557}
+.g3-row .ch{color:#C3D0DC;flex:0 0 auto}

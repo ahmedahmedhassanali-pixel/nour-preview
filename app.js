@@ -1036,8 +1036,10 @@ var UNITS = ['علبة', 'لتر', 'شيكارة', 'جالون', 'صفيحة', '
       g3Act('#/sup', 'truck', 'الموردين') +
       g3Act('#/cust', 'person', 'العملاء') +
       '</div></div>' +
-      '<div class="card g3-last"><div class="g3-lh"><b>آخر الفواتير</b><a href="#/invoices">التقارير</a></div>' +
+      '<div class="card g3-last"><div class="g3-lh"><b>آخر الفواتير</b><a href="#/invoices">الكل</a></div>' +
       (lastHtml || '<div class="g3-none">لسه مفيش فواتير</div>') + '</div>' +
+      '<a class="g3-row" href="#/report"><i>' + ic('chart', 17) + '</i><b>التقارير</b>' +
+      '<svg class="ch" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></a>' +
       '</div>';
   }
   function wireHome() { }
