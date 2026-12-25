@@ -834,6 +834,19 @@ var UNITS = ['علبة', 'لتر', 'شيكارة', 'جالون', 'صفيحة', '
   }
 
   var lastRouteKey = '';
+  var navStack = [];
+  function pushNav(k) { if (navStack[navStack.length - 1] !== k) navStack.push(k); }
+  function barBackGo() {
+    var cur = navStack.pop();
+    var prev = navStack.pop();
+    if (prev && prev !== cur) { location.hash = '#/' + prev; }
+    else { location.hash = '#/home'; }
+  }
+  function syncBackBtn() {
+    var b = $('#barBack'); if (!b) return;
+    var show = route.name !== 'home';
+    b.hidden = !show;
+  }
   function renderBase() {
     var v = $('#view'); if (!v) return;
     var routeKey = route.name + '/' + (route.id || '');
@@ -853,6 +866,9 @@ var UNITS = ['علبة', 'لتر', 'شيكارة', 'جالون', 'صفيحة', '
     $('#barTitle').textContent = TITLES[route.name] || 'شركة النور';
     setTabs();
     var fb = $('#fabBar'); if (fb) fb.classList.toggle('show', route.name === 'invoices');
+    pushNav(routeKey);
+    syncBackBtn();
+    v.classList.toggle('has-fab', route.name === 'invoices');
     if (routeKey !== lastRouteKey) { lastRouteKey = routeKey; window.scrollTo(0, 0); }
     saveUI({ name: route.name, id: route.id || '', sheet: !!invSheetOpen, sheetId: (invSheetOpen && draft && draft.id) ? draft.id : '', dataTab: ui.dataTab });
   }
@@ -4773,6 +4789,7 @@ var UNITS = ['علبة', 'لتر', 'شيكارة', 'جالون', 'صفيحة', '
     } else {
       render();
     }
+    var bb = $('#barBack'); if (bb) bb.addEventListener('click', function () { barBackGo(); });
     var fb0 = $('#fabNew'); if (fb0) fb0.addEventListener('click', function () { newInvoiceFlow(); });
     var fq = $('#fabQuote'); if (fq) fq.addEventListener('click', function () { location.hash = '#/quote'; });
     /* لوجو النور: أي دوسة عليه ترجّع للرئيسية */
